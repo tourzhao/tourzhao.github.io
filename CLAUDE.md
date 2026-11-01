@@ -4,9 +4,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-Personal academic website of **Prof. Tuo Zhao** (Georgia Tech, ISyE with a courtesy appointment in CSE). Static HTML/CSS/JS — no build system, bundler, package manager, or tests. Files are served as-is.
+Personal academic website of **Prof. Tuo Zhao** (Georgia Tech, ISyE with a courtesy appointment in CSE; Principal Scientist at NVIDIA — the bio says NVIDIA, not NVIDIA Research). Static HTML/CSS/JS — no build system, bundler, package manager, or tests. Files are served as-is.
 
 The repo is the GitHub Pages source for `https://tourzhao.github.io/` (remote: `tourzhao/tourzhao.github.io`). **Pushing to `main` publishes the live site** — there is no staging environment or CI gate.
+
+The local clone is shallow (two commits as of Oct. 2026), so the older commits cited below (`0f726ba`, `9da8b1c`, …) only resolve after `git fetch --unshallow`.
 
 Preview locally by opening `index.html` directly, or:
 
@@ -16,24 +18,32 @@ python3 -m http.server 8000
 
 ## Architecture
 
-**`index.html` (~119 KB) is the entire site.** Everything — bio banner, news, preprints, publications, software, awards, current students, alumni, "About Alchemy", teaching, NSF projects, contact — lives in this one hand-edited file. Nearly all work in this repo means editing it.
+**`index.html` (~141 KB, ~1,400 lines) is the entire site.** Everything — bio banner, news, preprints, technical reports, publications, software, awards, current students, alumni, "About Alchemy", teaching, NSF projects, contact — lives in this one hand-edited file. Nearly all work in this repo means editing it.
+
+Top to bottom: the `<head>` holds the inline `<style>` block and the Weebly globals and flyout-menu init; the Pac-Man banner script opens `<body>`; then come `#header-wrap` (site title only; its phone, social and search cells are empty), `#banner-wrap` (banner image, bio, buttons), `#main-wrap` with the sections in the order listed above, `#footer-wrap`, and the analytics snippets. Line numbers shift with every content edit, so find a section by its header text (e.g. `>Publications</font>`).
 
 The multi-page structure the site once had (`News.html`, `Publications.html`, `Software.html`, `seminars.html`, `others.html`, the `III1717916/` NSF project pages) **no longer exists.** Those pages were consolidated into `index.html`; the overflow content they held is now behind the collapsible sections described below. Don't try to link to them or restore content from them.
 
 Supporting files:
 
-- `redirect.html` — meta-refresh stub pointing at `https://tourzhao.github.io/`, for the retired Weebly URL.
-- `index_bak_20260314.html` — dated backup, **gitignored** (`.gitignore` matches `index_bak*.html`). Not served.
-- `posters/`, `Publications/`, `pictures/` — poster PDFs, publication PDFs, banner images. `Seminars/` is gitignored.
-- Root PDFs are linked directly from `index.html`: `Ads.pdf` (recruiting ad), `Yann_Response.pdf`, `Ali_Response.pdf`, `TZ.jpg` (portrait).
+- `redirect.html` — meta-refresh stub pointing at `https://tourzhao.github.io/`, for the retired Weebly URL. Untracked, so it is not on the live site.
+- `index_bak_YYYYMMDD.html` — dated backups (`20260314`, `20260809`), **gitignored** (`.gitignore` matches `index_bak*.html`). Not served.
+- `posters/`, `Publications/`, `pictures/` — poster PDFs, publication PDFs, banner images. Not every file is linked: `index.html` uses 15 of the 24 posters, 7 of the 9 publication PDFs, and only `pictures/alchemist_2.png`. Grep `index.html` before treating a file as live or dead. `Seminars/` is gitignored.
+- Root files linked directly from `index.html`: `Ads.pdf` (recruiting ad), `Yann_Response.pdf` and `Ali_Response.pdf` (quoted in "About Alchemy"), `TZ.jpg` (portrait).
+- `Metaverse/` — a prebuilt React + three.js page, "Elsewhere — A little world to explore". Only the build output is here (hashed bundles in `Metaverse/assets/`) and its source is not in this repo, so replace the folder with a fresh build rather than editing the bundles. Nothing in `index.html` links to it, but it is committed, so GitHub Pages publishes it at `/Metaverse/`.
+- Local-only, gitignored: `Ads.docx` (Word source of `Ads.pdf`), `SH.jpg` (unused), `.main_style.css.swp` (stale 2019 vim swap file), `.claude/`.
 
 ### Weebly inheritance
 
-The site was exported from Weebly, so `sites.css` (135 KB) and `main.js` (227 KB) are vendored framework files, and the markup uses `wsite-*` class names (`wsite-theme-light`, `wsite-multicol`, `wsite-button`, `wsite-nav-*`). `index.html` still sets `IS_ARCHIVE = 1` and calls `initPublishedFlyoutMenus`. **Treat `sites.css` and `main.js` as vendored — don't edit or reformat them.** Site-specific overrides go in `main_style.css`; page-specific CSS goes in the inline `<style>` block in `index.html`'s `<head>`.
+The site was exported from Weebly, so `sites.css` (135 KB), `main.js` (227 KB) and `jquery.js` (jQuery 1.7.2, which `main.js` needs) are vendored framework files, and the markup uses `wsite-*` class names (`wsite-theme-light`, `wsite-multicol`, `wsite-button`, `wsite-nav-*`). `index.html` still sets `IS_ARCHIVE = 1` and calls `initPublishedFlyoutMenus`. **Treat `sites.css`, `main.js` and `jquery.js` as vendored — don't edit or reformat them.** Site-specific overrides go in `main_style.css`; page-specific CSS goes in the inline `<style>` block in `index.html`'s `<head>`.
 
-Stylesheet roles: `main_style.css` (theme overrides, and the 900px page width at `main_style.css:17`), `sites.css` (vendored base), `css.css` (loads the "Actor" Google Font), `fancybox.css` / `jquery.fancybox.css` (lightbox).
+Stylesheet roles: `main_style.css` (theme overrides, and the 900px page width at `main_style.css:17`), `sites.css` (vendored base), `css.css` (loads the "Actor" Google Font), `fancybox.css` (lightbox; `jquery.fancybox.css` is a leftover that nothing loads). `main_style.css` also points at 18 Weebly theme images under `theme/` (banners, buttons, inputs); that folder does not exist, so those backgrounds never load. Four of them (`landing-bnr-top.png`, `landing-bnr-mid.png`, `landing-bnr-mid-03.png`, `button_highlight_blue.png`) match elements on the page, so every page load logs four harmless 404s.
 
-Analytics are inline at the bottom of `index.html`: Google Analytics (`UA-30301817-1`) and StatCounter (project `11145196`).
+Analytics are inline at the bottom of `index.html`: Google Analytics (`UA-30301817-1`) and StatCounter (project `11145196`). The GA ID is a Universal Analytics property, and Google stopped processing UA data in July 2023, so that snippet no longer records anything.
+
+### Pac-Man banner intro
+
+A click-to-play easter egg. The script at the top of `<body>` puts a pulsing `.pac-cta` badge on the banner; clicking it (or anywhere on the image) tiles the banner with pellets that Pac-Man eats row by row, each one uncovering its tile of the image, with a synthesized chomp per pellet. Its CSS (`#pac-overlay`, `#pac-man`, `.pac-cta*`) is in the inline `<style>` block. Nothing runs on page load, and the page renders the same with JS off. Escape ends a run, and `?nopac=1` turns the feature off entirely, which is handy for screenshots. The script finds the banner through `.wsite-header` and measures it at run time without referencing the image file, so swapping the banner image needs no script change; renaming `.wsite-header` silently disables it.
 
 ### Collapsible "Show more" sections
 
@@ -45,7 +55,7 @@ Three sections — News, Preprints, Publications — show recent entries and hid
 
 The IDs are load-bearing — the inline `onclick` and observer both look them up by `getElementById`. When adding a section, copy all three parts and rename consistently.
 
-**The wrapper div sits *inside* the `<ul>`,** between a `</li>` and the next `<li>` (see `index.html:210`, `272`, `490`). This is invalid HTML that browsers tolerate, and it's what makes the collapse animate as one block. Preserve it; "fixing" the nesting breaks the layout.
+**The wrapper div sits *inside* the `<ul>`,** between a `</li>` and the next `<li>` (search for `id="news-older"`, `id="preprints-older"`, `id="pubs-older"`). This is invalid HTML that browsers tolerate, and it's what makes the collapse animate as one block. Preserve it; "fixing" the nesting breaks the layout.
 
 **`.collapsible-content.open` is capped at `max-height: 12000px`** (`index.html:33`). A CSS height transition can't animate to `auto`, hence the magic number. The Publications list has 74 hidden entries, which expand to ~5200px at desktop width and ~8600px on a 390px phone (the old 5000px cap clipped both). If the bottom of an expanded section appears clipped, raise the cap rather than restructuring.
 
@@ -61,7 +71,7 @@ Entries are `<li>` items separated by the literal pattern `<br></li><li>` — a 
 
 The **first `<li>` of each `<ul>`** wraps its content in `<span class="txt-normal">` (or the equivalent inline `style="font-size: 1em; line-height: 1.5;"`). This establishes the font context Weebly's CSS otherwise inherits wrongly for the whole list, so keep it on the first item when prepending a new entry. Do *not* add `txt-normal` around inner links or bold keywords — doing so leaks a green link color (fixed repeatedly in commits `0f726ba`, `9a82f3f`, `56e5619`).
 
-Publication entries follow: bold title in `<font color="#2a2a2a">`, author list with `Tuo Zhao` in `<font color="black">`, venue in `<strong><em>`, year, then a bracketed `[arXiv]` / `[PDF]` / `[Link]` / `[Software]` link. Author markers: `<sup>&#8225;</sup>` (‡) advisees, `<sup>*</sup>` equal contribution, `<sup>#</sup>` alphabetical order — the legend in each section header must stay consistent with the markers used.
+Publication entries follow: bold title in `<font color="#2a2a2a">`, author list with `Tuo Zhao` in `<font color="black">`, venue in `<strong><em>`, year, then a bracketed `[arXiv]` / `[PDF]` / `[Link]` / `[Software]` link. Author markers: `<sup>&#8225;</sup>` (‡) advisees, `<sup>*</sup>` equal contribution, `<sup>#</sup>` alphabetical order — the legend in each section header must stay consistent with the markers used. Technical Reports, a short list between Preprints and Publications with no collapsible part, uses the same entry format.
 
 News items lead with a bold date (`<strong><font color="#2a2a2a">Feb. 2026</font></strong>:`) in `Mon. YYYY` form, newest first.
 
