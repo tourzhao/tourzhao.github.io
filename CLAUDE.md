@@ -57,7 +57,7 @@ The IDs are load-bearing — the inline `onclick` and observer both look them up
 
 **The wrapper div sits *inside* the `<ul>`,** between a `</li>` and the next `<li>` (search for `id="news-older"`, `id="preprints-older"`, `id="pubs-older"`). This is invalid HTML that browsers tolerate, and it's what makes the collapse animate as one block. Preserve it; "fixing" the nesting breaks the layout.
 
-**`.collapsible-content.open` is capped at `max-height: 12000px`** (`index.html:33`). A CSS height transition can't animate to `auto`, hence the magic number. The Publications list has 74 hidden entries, which expand to ~5200px at desktop width and ~8600px on a 390px phone (the old 5000px cap clipped both). If the bottom of an expanded section appears clipped, raise the cap rather than restructuring.
+**`.collapsible-content.open` is capped at `max-height: 20000px`** (`index.html:33`). A CSS height transition can't animate to `auto`, hence the magic number. The Publications list has 94 hidden entries, which expand to ~6500px at desktop width, ~13100px on a 390px phone and ~15900px at 320px (the old 12000px cap clipped phones; the 5000px cap before it clipped desktop too). If the bottom of an expanded section appears clipped, raise the cap rather than restructuring. When measuring in the preview pane, set `transition: none` on the wrapper first: the pane may not advance CSS transitions, so a read taken mid-transition shows `max-height: 0px`.
 
 ## Content conventions
 
@@ -81,7 +81,7 @@ External links consistently carry `target="_blank" rel="noopener noreferrer"`.
 
 ### Where to add new content
 
-Prepend to the visible portion of the relevant `<ul>` (above the `-older` wrapper div), and move the oldest visible entry down into the wrapper to keep the visible count steady. When a preprint is accepted, move its `<li>` from Preprints to Publications and add the venue and year — see commit `9da8b1c` for the shape of that edit.
+Prepend to the visible portion of the relevant `<ul>` (above the `-older` wrapper div), and move the oldest visible entry down into the wrapper to keep the visible count steady. Publications is the exception: its fold is by year, not count — 2024 and later stay visible, 2023 and earlier sit inside `pubs-older` — so a new paper is simply prepended and nothing moves down. Check the year of any entry placed near the fold. When a preprint is accepted, move its `<li>` from Preprints to Publications and add the venue and year — see commit `9da8b1c` for the shape of that edit.
 
 Group listings distinguish current members ("Alchemists in My Group", with `Ph.D. Student` / `Ph.D. Candidate` and a `(2022.8--Present)` date range) from "FLASH Alumni" (closed date range plus a `Current Position:` line). Graduating a student means moving the entry between these two lists.
 
