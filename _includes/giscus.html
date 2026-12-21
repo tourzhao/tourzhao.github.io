@@ -1,4 +1,6 @@
-{% if site.giscus.repo_id != blank and page.comments != false %}
+{% comment %} Not `!= blank`: on GitHub Pages that is true even for "". {% endcomment %}
+{% assign giscus_repo_id = site.giscus.repo_id | default: "" | strip %}
+{% if giscus_repo_id != "" and page.comments != false %}
 <section class="comments">
 <script src="https://giscus.app/client.js"
 	data-repo="{{ site.giscus.repo }}"

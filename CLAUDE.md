@@ -112,7 +112,7 @@ They are also **the exception to the first-`<li>` `txt-normal` rule** — never 
 
 `blog/blog.css` overrides MathJax's inline `min-width` on numbered display equations; without it a tagged equation widens the whole page on a phone instead of scrolling in its own box.
 
-Comments use giscus and stay hidden until `giscus.repo_id` is filled in `_config.yml`. That needs Discussions enabled on the repo and the giscus app installed on it — both done by the owner on GitHub — and then the IDs from giscus.app.
+Comments use giscus and stay hidden until `giscus.repo_id` is filled in `_config.yml`. Test for an empty value with `!= ""` after `| default: "" | strip`, never `!= blank`: GitHub Pages' Liquid has no `blank?` on strings, so `!= blank` is always true (the first push rendered an empty comment box this way). That needs Discussions enabled on the repo and the giscus app installed on it — both done by the owner on GitHub — and then the IDs from giscus.app.
 
 Don't add front matter to `index.html` or any other existing HTML (Liquid would start processing it), and never add `.nojekyll`: it turns Jekyll off, and the blog with it.
 
