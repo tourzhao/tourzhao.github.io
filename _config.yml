@@ -25,14 +25,15 @@ plugins:
 feed:
   path: blog/feed.xml
 
-# Comments. Fill these in from https://giscus.app once Discussions is enabled
-# on tourzhao/tourzhao.github.io and the giscus app is installed there. While
-# repo_id is empty, posts show no comment box.
+# Comments, stored in this repo's GitHub Discussions (IDs from
+# https://giscus.app). "Announcements" lets only the owner and giscus open new
+# discussions; readers comment on the one giscus creates for each post.
+# An empty repo_id hides the comment box.
 giscus:
   repo: tourzhao/tourzhao.github.io
-  repo_id: ""
-  category: ""
-  category_id: ""
+  repo_id: "R_kgDORnczWA"
+  category: "Announcements"
+  category_id: "DIC_kwDORnczWM4DN_Ap"
 
 exclude:
   - CLAUDE.md
