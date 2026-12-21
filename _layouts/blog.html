@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{% if page.layout == "post" %}{{ page.title | escape }} | {% endif %}{{ site.title | escape }}</title>
+<title>{% if page.layout == "post" %}{{ page.title | escape }} | {{ site.title | escape }}{% else %}{{ site.title | escape }} | {{ site.author | escape }}{% endif %}</title>
 <meta name="description" content="{{ page.description | default: page.excerpt | default: site.description | strip_html | normalize_whitespace | truncate: 160 | escape }}">
 {% if page.noindex %}<meta name="robots" content="noindex">
 {% endif %}<link rel="canonical" href="{{ page.url | absolute_url }}">

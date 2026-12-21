@@ -3,8 +3,9 @@
 # front matter are processed. Everything else, index.html included, is
 # copied unchanged, so the homepage stays hand-edited HTML.
 
-title: "Tuo Zhao's Blog"
-description: "Blog of Tuo Zhao."
+# English name of the blog; on Zhihu it is 双脑观察.
+title: "Two Minds"
+description: "A human brain and an AI brain, observing the world together."
 author: Tuo Zhao
 url: "https://tourzhao.github.io"
 baseurl: ""

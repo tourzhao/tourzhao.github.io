@@ -1,8 +1,9 @@
 ---
 layout: blog
-title: Blog
+title: Two Minds
 ---
-<h1 class="page-title">Blog</h1>
+<h1 class="page-title">{{ site.title | escape }}</h1>
+<p class="page-subtitle">{{ site.description | escape }}</p>
 {% if site.posts.size == 0 %}
 <p class="post-summary">No posts yet.</p>
 {% endif %}

@@ -35,11 +35,12 @@ a:hover { color: #90cbf5; text-decoration: underline; }
 	font-family: "Actor", Arial, Helvetica, sans-serif; font-weight: normal; color: #2a2a2a;
 	line-height: 1.25; margin: 40px 0 8px;
 }
-.page-title { font-size: 34px; margin-bottom: 24px; }
+.page-title { font-size: 34px; margin-bottom: 4px; }
+.page-subtitle { margin: 0 0 24px; font-size: 17px; font-style: italic; color: #868686; }
 .post-list { list-style: none; margin: 0; padding: 0; }
 .post-list li { padding: 18px 0; border-bottom: 1px solid #efefef; }
 .post-date { display: block; font-size: 13px; color: #868686; }
-.post-link { font-family: "Actor", Arial, Helvetica, sans-serif; font-size: 22px; color: #2a2a2a; }
+.post-link { font-family: "Actor", Arial, Helvetica, sans-serif; font-size: 22px; line-height: 1.35; color: #2a2a2a; }
 .post-link:hover { color: #6ca9d5; text-decoration: none; }
 .post-summary { margin: 4px 0 0; color: #666; }
 
