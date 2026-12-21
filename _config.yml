@@ -1,0 +1,38 @@
+# Jekyll settings for the blog under /blog/.
+# GitHub Pages runs Jekyll on this repo, but only files that start with YAML
+# front matter are processed. Everything else, index.html included, is
+# copied unchanged, so the homepage stays hand-edited HTML.
+
+title: "Tuo Zhao's Blog"
+description: "Blog of Tuo Zhao."
+author: Tuo Zhao
+url: "https://tourzhao.github.io"
+baseurl: ""
+lang: en
+timezone: America/New_York
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  math_engine: mathjax   # $$...$$ in posts becomes \(...\) / \[...\] for MathJax
+  syntax_highlighter: rouge
+
+permalink: /blog/:year/:month/:day/:title/
+
+plugins:
+  - jekyll-feed
+
+feed:
+  path: blog/feed.xml
+
+# Comments. Fill these in from https://giscus.app once Discussions is enabled
+# on tourzhao/tourzhao.github.io and the giscus app is installed there. While
+# repo_id is empty, posts show no comment box.
+giscus:
+  repo: tourzhao/tourzhao.github.io
+  repo_id: ""
+  category: ""
+  category_id: ""
+
+exclude:
+  - CLAUDE.md

@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-Personal academic website of **Prof. Tuo Zhao** (Georgia Tech, ISyE with a courtesy appointment in CSE; Principal Scientist at NVIDIA — the bio says NVIDIA, not NVIDIA Research). Static HTML/CSS/JS — no build system, bundler, package manager, or tests. Files are served as-is.
+Personal academic website of **Prof. Tuo Zhao** (Georgia Tech, ISyE with a courtesy appointment in CSE; Principal Scientist at NVIDIA — the bio says NVIDIA, not NVIDIA Research). Static HTML/CSS/JS — no build system, bundler, package manager, or tests. Files are served as-is. The one exception is the blog under `/blog/`, which GitHub Pages builds with its own Jekyll on push (see Blog below); nothing builds locally.
 
 The repo is the GitHub Pages source for `https://tourzhao.github.io/` (remote: `tourzhao/tourzhao.github.io`). **Pushing to `main` publishes the live site** — there is no staging environment or CI gate.
 
@@ -15,6 +15,8 @@ Preview locally by opening `index.html` directly, or:
 ```
 python3 -m http.server 8000
 ```
+
+That serves the homepage exactly as it goes live, but not the blog: its pages are Jekyll templates and show up as raw Liquid.
 
 ## Architecture
 
@@ -31,6 +33,7 @@ Supporting files:
 - `posters/`, `Publications/`, `pictures/` — poster PDFs, publication PDFs, banner images. Not every file is linked: `index.html` uses 15 of the 24 posters, 7 of the 9 publication PDFs, and only `pictures/alchemist_2.png`. Grep `index.html` before treating a file as live or dead. `Seminars/` is gitignored.
 - Root files linked directly from `index.html`: `Ads.pdf` (recruiting ad), `Yann_Response.pdf` and `Ali_Response.pdf` (quoted in "About Alchemy"), `TZ.jpg` (portrait).
 - `Metaverse/` — a prebuilt React + three.js page, "Elsewhere — A little world to explore". Only the build output is here (hashed bundles in `Metaverse/assets/`) and its source is not in this repo, so replace the folder with a fresh build rather than editing the bundles. Nothing in `index.html` links to it, but it is committed, so GitHub Pages publishes it at `/Metaverse/`.
+- `_config.yml`, `_layouts/`, `_includes/`, `_posts/`, `blog/` — the Jekyll blog (see Blog below).
 - Local-only, gitignored: `Ads.docx` (Word source of `Ads.pdf`), `SH.jpg` (unused), `.main_style.css.swp` (stale 2019 vim swap file), `.claude/`.
 
 ### Weebly inheritance
@@ -96,6 +99,24 @@ The `--` and its surrounding `&nbsp;` belong **inside** `.member-name`, and ever
 **These two lists are the exception to the `<br></li><li>` separator rule** — they use a plain `</li><li>`. Because `.member` is a block-level flex box, a trailing `<br>` lands *after* that box and renders as a full blank line under every entry. Entry spacing here comes from `div.paragraph li { margin: 3px 0 0 }` instead, which reproduces the same rhythm as the other lists.
 
 They are also **the exception to the first-`<li>` `txt-normal` rule** — never wrap `.member` in a `<span class="txt-normal">`. A `<span>` is inline, so an inline element wrapping the block-level flex box is invalid HTML: WebKit splits the inline, leaving the bullet alone on its own line with the entry pushed below it, while Blink happens to tolerate it (so it will not show up in Chrome testing). `txt-normal` is a no-op in these lists anyway — `div.paragraph` already computes to the same 14px/21px. Every `<li>` in both lists must open with exactly `<li><span class="member">`.
+
+## Blog
+
+`/blog/` is a Jekyll blog that GitHub Pages builds on every push. Nothing builds it locally: there is no Jekyll or Hugo on this machine, the system Ruby 2.6 is too old, and the sandbox can't reach rubygems. Jekyll only processes files that open with YAML front matter, so the rest of the site, `index.html` included, is still copied unchanged. A failed build leaves the previous deploy live.
+
+- `_config.yml` — title, permalink `/blog/:year/:month/:day/:title/`, `jekyll-feed` at `/blog/feed.xml`, the giscus IDs, and `exclude: CLAUDE.md` (GitHub Pages renders stray Markdown files as pages).
+- `_layouts/blog.html` is the page shell (header, footer, MathJax); `_layouts/post.html` adds the title, date, previous/next links and comments; `_includes/mathjax.html` and `_includes/giscus.html` hold those two scripts; `blog/index.html` lists the posts; `blog/blog.css` styles all of it in the homepage's fonts and colors.
+- A post is `_posts/YYYY-MM-DD-ascii-slug.md` (keep the slug ASCII; it becomes the URL) with front matter `title`, an optional `description` (shown on the index and in the meta tag), `lang: zh-CN` for a Chinese post (page language and giscus language), and optional `comments: false` or `noindex: true`.
+
+**Math is written `$$...$$`, both inline (inside a sentence) and as a display block (on its own lines, blank lines around).** kramdown turns these into `\(...\)` / `\[...\]` for MathJax 3 with AMS numbering, so `\label`/`\eqref` work. Single `$...$` is deliberately not math: kramdown would still parse Markdown inside it (`_`, `*`, `\\`), so convert a draft's `$...$` to `$$...$$` when making a post. Liquid also runs on posts, so a literal `{{` or `{%` must be wrapped in `{% raw %}…{% endraw %}`.
+
+`blog/blog.css` overrides MathJax's inline `min-width` on numbered display equations; without it a tagged equation widens the whole page on a phone instead of scrolling in its own box.
+
+Comments use giscus and stay hidden until `giscus.repo_id` is filled in `_config.yml`. That needs Discussions enabled on the repo and the giscus app installed on it — both done by the owner on GitHub — and then the IDs from giscus.app.
+
+Don't add front matter to `index.html` or any other existing HTML (Liquid would start processing it), and never add `.nojekyll`: it turns Jekyll off, and the blog with it.
+
+To check a blog change before it goes live, render the page by hand (substitute the Liquid, write the HTML kramdown would emit) into a scratch folder and serve that; the real check is the live page after the push. `_posts/2026-12-20-format-test.md` is a `noindex` format-test post to delete once the first real post is up. The homepage does not link to the blog yet.
 
 ## Commit conventions
 

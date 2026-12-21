@@ -1,0 +1,17 @@
+---
+layout: blog
+title: Blog
+---
+<h1 class="page-title">Blog</h1>
+{% if site.posts.size == 0 %}
+<p class="post-summary">No posts yet.</p>
+{% endif %}
+<ul class="post-list">
+{% for post in site.posts %}
+	<li>
+		<span class="post-date">{{ post.date | date: "%b %-d, %Y" }}</span>
+		<a class="post-link" href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
+		<p class="post-summary">{% if post.description %}{{ post.description | escape }}{% else %}{{ post.excerpt | strip_html | normalize_whitespace | truncatewords: 40 }}{% endif %}</p>
+	</li>
+{% endfor %}
+</ul>
