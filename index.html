@@ -75,6 +75,16 @@
 @media (max-width: 700px) {
 	.member { display: block; }
 }
+/* Banner buttons (Google Scholar, Twitter, 知乎, Blog). Weebly drew them on
+   theme/ background images that were never exported, so they render as plain
+   text; dropping the images' padding keeps all four on one line, flush with
+   the bio above. */
+#bannerright .wsite-button { padding-right: 0; }
+#bannerright .wsite-button-inner { padding: 0; }
+#bannerright .wsite-button + .wsite-button { margin-left: 24px; }
+@media (max-width: 700px) {
+	#bannerright .wsite-button + .wsite-button { margin-left: 12px; }
+}
 /* Pac-Man intro: the banner image (.wsite-header) starts tiled with pellets,
    Pac-Man eats them row by row and each eaten pellet uncovers that tile of the
    image. Built and removed by the inline script at the top of <body>; the
@@ -591,6 +601,7 @@ var IS_ARCHIVE = 1;
                          <a class="wsite-button wsite-button-small wsite-button-highlight" href="https://scholar.google.com/citations?user=EJXN6tYAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer"><span class="wsite-button-inner"><strong><font color="gray" size="3">Google Scholar</font></strong></span></a>
                          <a class="wsite-button wsite-button-small wsite-button-highlight" href="https://twitter.com/tourzhao" target="_blank" rel="noopener noreferrer"><span class="wsite-button-inner"><strong><font color="gray" size="3">Twitter</font></strong></span></a>
                          <a class="wsite-button wsite-button-small wsite-button-highlight" href="https://www.zhihu.com/people/zhao-tuo-6" target="_blank" rel="noopener noreferrer"><span class="wsite-button-inner"><strong><font color="gray" size="3">知乎</font></strong></span></a>
+                         <a class="wsite-button wsite-button-small wsite-button-highlight" href="blog/"><span class="wsite-button-inner"><strong><font color="gray" size="3">Blog</font></strong></span></a>
                         <div style="height: 10px; overflow: hidden;"></div></div>
                 </div><!-- end banner inner -->
             </div><!-- end banner mid -->

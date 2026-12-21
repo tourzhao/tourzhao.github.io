@@ -116,7 +116,7 @@ Comments use giscus and stay hidden until `giscus.repo_id` is filled in `_config
 
 Don't add front matter to `index.html` or any other existing HTML (Liquid would start processing it), and never add `.nojekyll`: it turns Jekyll off, and the blog with it.
 
-To check a blog change before it goes live, render the page by hand (substitute the Liquid, write the HTML kramdown would emit) into a scratch folder and serve that; the real check is the live page after the push. `_posts/2026-12-20-format-test.md` is a `noindex` format-test post to delete once the first real post is up. The homepage does not link to the blog yet.
+To check a blog change before it goes live, render the page by hand (substitute the Liquid, write the HTML kramdown would emit) into a scratch folder and serve that; the real check is the live page after the push. `_posts/2026-12-20-format-test.md` is a `noindex` format-test post to delete once the first real post is up. The homepage links to the blog from a "Blog" button in the banner, after Google Scholar, Twitter and 知乎; its `href="blog/"` is relative and opens in the same tab. Those four buttons fit on one line only because the inline `<style>` block strips the Weebly button padding (meant for the missing `theme/` images) and spaces them with `margin-left` instead — a fifth button would wrap on a phone.
 
 ## Commit conventions
 
