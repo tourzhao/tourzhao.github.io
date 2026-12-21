@@ -21,6 +21,7 @@ permalink: /blog/:year/:month/:day/:title/
 
 plugins:
   - jekyll-feed
+  - jekyll-redirect-from   # redirect_from: in a post keeps an old URL working
 
 feed:
   path: blog/feed.xml
