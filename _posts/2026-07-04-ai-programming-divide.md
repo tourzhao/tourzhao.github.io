@@ -34,7 +34,7 @@ It comes down to two things.
 
 **Second, the ability to verify results without relying on the code.** Within your own field, can you check whether the output is right in ways that don't depend on the code itself? If you work in finance, you know the reasonable range for a given metric. If you run physics simulations, you know energy can't just vanish. This kind of verification comes entirely from domain knowledge and has nothing to do with whether you can read code.
 
-The first lets you see what's happening inside the program. The second lets you judge whether what comes out is right. Lack one, and you're one of the blind men describing the elephant. Lack both, and you're fooling yourself.
+The first lets you see what's happening inside the program. The second lets you judge whether what comes out is right. Lack one, and you're only seeing half the picture. Lack both, and you're fooling yourself.
 
 Here's a concrete example of what it means not to see.
 
@@ -88,7 +88,7 @@ The vast majority of teachers today, whatever their subject, were trained under 
 
 People who can teach this way are rare to begin with. They understand both the subject and computation, and people like that are either earning big salaries in industry or busy with cutting-edge research in academia. Few of them make university teaching their main focus, let alone K-12.
 
-So the reality is this: **most of this generation of teachers won't make the transition.** It's not a matter of attitude or of how much professional development they get. Their knowledge base fundamentally doesn't support it. In the end, the system will renew itself through turnover, as these teachers gradually leave and new ones come in, not by "retraining" the current ones into something they can never be. **The one institution that most needs to change, education, is precisely the one least capable of changing.** The new paradigm needs a new generation of teachers, and a new generation of teachers needs the new paradigm to train them. Breaking that cycle will take time.
+So the reality is this: **most teachers working today were never trained for this, and retraining alone won't close the gap.** It's not a matter of attitude or effort. Much of the change will come gradually, as teachers who were trained for it come in. **The one institution that most needs to change, education, is precisely the one least capable of changing.** The new paradigm needs a new generation of teachers, and a new generation of teachers needs the new paradigm to train them. Breaking that cycle will take time.
 
 My estimate is ten to twenty years, if not longer. A few pioneers at individual institutions will break through along the way, but system-wide change won't come quickly. If you're already inside the education system today, whether as a student or a teacher, don't count on the system to save you. You'll have to find your own way to fill this gap.
 

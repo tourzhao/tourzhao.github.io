@@ -64,7 +64,7 @@ Advisors with the cost mindset are in the habit of breaking projects into small 
 
 At this point, some of you may ask: so what should students do?
 
-Honestly, the answer isn't encouraging. The relationship between a PhD student and an advisor is highly unequal. Every student hopes for the second kind of advisor, of course, but the choice often isn't in their hands. When you apply, it's hard to see what an advisor is really like. If you find out after you start that it isn't a good fit, the cost of switching advisors is extremely high. Much of the time, if you don't want to switch, you may really have no choice but to chalk it up to bad luck and adapt as best you can to the situation you're in.
+Honestly, the answer isn't encouraging. The relationship between a PhD student and an advisor is highly unequal. Every student hopes for the second kind of advisor, of course, but the choice often isn't in their hands. When you apply, it's hard to see what an advisor is really like. If you find out after you start that it isn't a good fit, the cost of switching advisors is extremely high. (Mistreatment is another matter. If that's what you're facing, don't put up with it. Go to your graduate program or your school's ombuds office.) Much of the time, if you don't want to switch, you may really have no choice but to chalk it up to bad luck and adapt as best you can to the situation you're in.
 
 This isn't the students' fault, and it isn't entirely the advisors' fault, either. It's the result of the incentive structure of the whole system.
 
