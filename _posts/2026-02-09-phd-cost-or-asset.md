@@ -1,5 +1,6 @@
 ---
 title: "In an Advisor's Eyes, Is a PhD Student a Cost or an Asset?"
+description: "The difference is clearest when a student graduates. For some, the relationship ends there. For others, it’s only beginning."
 ---
 
 I've become increasingly aware of one thing. Within universities, advisors differ enormously in how they see PhD students, and that difference often matters more than research area, more than whether personalities click, and even more than research ability itself. Boiled down to one sentence, it's actually very simple: in the advisor's eyes, is the PhD student a "cost" or an "asset"?
