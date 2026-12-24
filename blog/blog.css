@@ -57,6 +57,13 @@ a:hover { color: #90cbf5; text-decoration: underline; }
 .post-content p, .post-content ul, .post-content ol, .post-content table, .post-content pre { margin: 0 0 1.1em; }
 .post-content li { margin: .25em 0; }
 .post-content img { max-width: 100%; height: auto; }
+/* Illustrations: full column width, caption centered underneath. */
+.post-content figure { margin: 2em 0; }
+.post-content figure img { display: block; width: 100%; border-radius: 4px; }
+.post-content figcaption {
+	margin-top: .8em; padding: 0 1em; text-align: center;
+	font-size: 15px; font-style: italic; line-height: 1.6; color: #868686;
+}
 .post-content blockquote {
 	margin: 1.2em 0; padding: 2px 0 2px 20px; border-left: 4px solid #90cbf5; color: #666;
 }
