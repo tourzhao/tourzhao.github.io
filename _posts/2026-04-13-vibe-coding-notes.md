@@ -4,6 +4,10 @@ title: "Vibe Coding Revived My Open-Source Software. It May Kill the Apprentices
 
 *Statistics packages I started more than a decade ago are evolving again. The harder question is who will understand them next.*
 
+<figure class="cover">
+<img src="/blog/images/vibe-coding-cover.jpg" alt="On the left, many small silhouetted figures stand scattered across a web of glowing nodes, which breaks up into drifting particles toward the center. On the right, one person stands alone before a huge luminous network with a bright core, its threads all converging where they stand." width="1440" height="960">
+</figure>
+
 One evening, I sat at my computer looking over a batch of changes Claude Code had just committed. Across dozens of files, it had replaced the mechanism for passing data between the C++ kernels and the R interface. I ran the tests, and the numerical results matched the old version exactly. The model had worked on its own for well over ten hours, while the time I spent actually talking to it came to less than two. It read the code, found what needed changing, made the replacements one by one, and ran the tests. I only stepped in to make judgment calls at key points.
 
 Three years earlier, a job like this would probably have meant finding a student who could really program and spending two or three weeks teaching them how the system was designed. Then I'd have waited several more weeks while they rolled out the changes, and very likely checked their work again and again for spots they'd missed. If I couldn't find the right person, the more realistic outcome was that the change would never happen. Like plenty of other improvements I'd meant to make for years, it would have sat quietly on my to-do list. This time it was just me and the model, and the whole thing was done.
