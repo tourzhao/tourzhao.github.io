@@ -1,5 +1,5 @@
 ---
-title: "Looking at Economics From Inside AI Research: Some Notes on Method"
+title: "Reading Economics as an AI Researcher: Why Failure Gets Explained Away"
 ---
 
 Here's what I want to discuss. What do theoretical reasoning and proof in economics actually do? How do they help us form insight? And why are they so easily misused, even mythologized, in teaching, research, and public communication? My point of comparison is machine learning. It's just as full of model bias and just as prone to plugging things into a formula, so why do its flaws tend to get corrected more easily? **My view is that economics does reflect on itself. What it lacks is a kind of failure that can't be explained away, the kind no story will get you out of.**
