@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Tuo Zhao's homepage: research, publications, teaching, and recent news.">
 
-<link rel="stylesheet" href="sites.css" type="text/css"><link rel="stylesheet" type="text/css" href="fancybox.css">
+<link rel="stylesheet" href="sites.css" type="text/css">
 <link rel="stylesheet" type="text/css" href="main_style.css" title="wsite-theme-css">
 <link href="css.css" rel="stylesheet" type="text/css">
 <link rel="preload" as="image" href="pictures/alchemist_2.png">
@@ -206,53 +206,6 @@
 	.pac-cta-icon .jaw-b { opacity: 0; }
 }
 </style>
-<script>
-var STATIC_BASE = 'https://cdn1.editmysite.com/';
-var STYLE_PREFIX = 'wsite';
-</script>
-<script src="jquery.js" defer></script>
-<script src="main.js" defer></script>
-<script>
-var IS_ARCHIVE = 1;
-(function () {
-  function initFlyouts() {
-    if (typeof initPublishedFlyoutMenus !== 'function') return;
-    initPublishedFlyoutMenus(
-      [{"id":"778892312609358439","title":"Home","url":"index.html","target":""}],
-      '778892312609358439',
-      "<li class='wsite-nav-more'><a href='#'>more...<\/a><\/li>",
-      'active',
-      false
-    );
-  }
-
-  function onReady(callback) {
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', callback);
-    } else {
-      callback();
-    }
-  }
-
-  onReady(function () {
-    var jq = (window._W && _W.jQuery) || window.jQuery;
-    if (jq) {
-      if (jq.browser && jq.browser.msie && !window.flyoutMenusRefreshable) {
-        window.onload = initFlyouts;
-      } else {
-        jq(initFlyouts);
-      }
-      return;
-    }
-    if (window.Prototype && Prototype.Browser) {
-      if (Prototype.Browser.IE) window.onload = initFlyouts;
-      else document.observe('dom:loaded', initFlyouts);
-      return;
-    }
-    initFlyouts();
-  });
-})();
-</script>
 </head>
 <body class="wsite-theme-light landing-page wsite-page-index">
 <script>
@@ -685,7 +638,7 @@ var IS_ARCHIVE = 1;
 
 					<br></li><li><strong><font color="#2a2a2a">Apr. 2021</font></strong>: Tianyi Liu has successfully defended his Ph.D. Dissertation: <span class="txt-normal"><strong><font color="#2a2a2a">Theoretical Analysis of Stochastic Gradient Descent in Nonconvex Optimization</font></strong></span>. He will join Bytedance as a research scientist in June 2021.
 
-					<br></li><li><strong><font color="#2a2a2a">Mar. 2021</font></strong>: Minshuo Chen wrote a <strong><a href="http://www.offconvex.org/2021/03/25/beyondNTK/" target="_blank" rel="noopener noreferrer"><font color="#2a2a2a">blog post</font></a></strong> for our recent results in <strong><a href="https://arxiv.org/pdf/2006.13436.pdf" target="_blank" rel="noopener noreferrer"><font color="#2a2a2a">Towards Understanding Hierarchical Learning: Benefits of Neural Representations</font></a></strong>.
+					<br></li><li><strong><font color="#2a2a2a">Mar. 2021</font></strong>: Minshuo Chen wrote a <strong><a href="https://www.offconvex.org/2021/03/25/beyondNTK/" target="_blank" rel="noopener noreferrer"><font color="#2a2a2a">blog post</font></a></strong> for our recent results in <strong><a href="https://arxiv.org/pdf/2006.13436.pdf" target="_blank" rel="noopener noreferrer"><font color="#2a2a2a">Towards Understanding Hierarchical Learning: Benefits of Neural Representations</font></a></strong>.
 
 					<br></li><li><strong><font color="#2a2a2a">Apr. 2020</font></strong>: Ethan Fang, Niao He, Junwei Lu, Zhaoran Wang, Zhuoran Yang and I are co-organizing an <strong><font color="#2a2a2a">Online Seminar Series on Mathematical Foundation of Data Sciences</font></strong>. See more information <strong><a href="https://sites.google.com/view/seminarmathdatascience/home" target="_blank" rel="noopener noreferrer"><font color="#2a2a2a">here</font></a></strong>!
 
@@ -695,7 +648,7 @@ var IS_ARCHIVE = 1;
 
 					<br></li><li><strong><font color="#2a2a2a">Oct. 2019</font></strong>: Prof. Wenjing Liao and I are co-organizing a mini-symposium on <strong><font color="#2a2a2a">Machine Learning on Data with Low-dimensional Structures</font></strong> at the <strong><a href="https://www.siam.org/conferences/cm/conference/mds20" target="_blank" rel="noopener noreferrer"><font color="#2a2a2a">SIAM Conference on Mathematics of Data Sciences 2020</font></a></strong>.
 
-					<br></li><li><strong><font color="#2a2a2a">Oct. 2019</font></strong>: Prof. Yajun Mei, Prof. Yao Xie and I co-organized <strong><a href="http://pwp.gatech.edu/gsd2019/" target="_blank" rel="noopener noreferrer"><font color="#2a2a2a">Georgia Statistics Day 2019</font></a></strong>.
+					<br></li><li><strong><font color="#2a2a2a">Oct. 2019</font></strong>: Prof. Yajun Mei, Prof. Yao Xie and I co-organized <strong><a href="https://pwp.gatech.edu/gsd2019/" target="_blank" rel="noopener noreferrer"><font color="#2a2a2a">Georgia Statistics Day 2019</font></a></strong>.
 
 </div>
 </ul>
@@ -1070,7 +1023,7 @@ var IS_ARCHIVE = 1;
 
     <br></li><li><strong><font color="#2a2a2a">On Fast Convergence of Proximal Algorithms for SQRT-Lasso Optimization: Don't Worry About Its Nonsmooth Loss Function</font> </strong>
     <br>Xingguo Li<sup>&#8225;</sup>, Haoming Jiang<sup>&#8225;</sup>, Jarvis Haupt, Raman Arora, Han Liu, Mingyi Hong and <font color="black">Tuo Zhao</font>
-    <br><strong><em>Annual Conference on Uncertainty in Artificial Intelligence (UAI)</em></strong>, 2019 [<a href="http://arxiv.org/pdf/1605.07950.pdf" target="_blank" rel="noopener noreferrer"><strong>arXiv</strong></a>, <a href="./posters/li2019fast.pdf" target="_blank" rel="noopener noreferrer"><strong>Poster</strong></a>]
+    <br><strong><em>Annual Conference on Uncertainty in Artificial Intelligence (UAI)</em></strong>, 2019 [<a href="https://arxiv.org/pdf/1605.07950.pdf" target="_blank" rel="noopener noreferrer"><strong>arXiv</strong></a>, <a href="./posters/li2019fast.pdf" target="_blank" rel="noopener noreferrer"><strong>Poster</strong></a>]
 
     <br></li><li><strong><font color="#2a2a2a">Towards Understanding the Importance of Noise in Training Neural Networks</font> </strong> <br>Mo Zhou<sup>*&#8225;</sup>, Tianyi Liu<sup>*&#8225;</sup>, Yan Li<sup>&#8225;</sup>, Dachao Lin, Enlu Zhou and <font color="black">Tuo Zhao</font> <br><strong><em>International Conference on Machine Learning (ICML)</em></strong>, 2019 [<a href="https://arxiv.org/pdf/1909.03172.pdf" target="_blank" rel="noopener noreferrer"><strong>arXiv</strong></a>, <a href="./posters/zhou2019towards.pdf" target="_blank" rel="noopener noreferrer"><strong>Poster</strong></a>]
 
@@ -1145,17 +1098,17 @@ var IS_ARCHIVE = 1;
 
     <br></li><li><strong><font color="#2a2a2a">Calibrated Multivariate Regression with Application to Neural Semantic Basis Discovery</font> </strong>
     <br>Han Liu, Lie Wang and <font color="black">Tuo Zhao</font> (Alphabetical order)
-    <br><strong><em>Journal of Machine Learning Research (JMLR)</em></strong>, 16(8):1579-1606, 2015 [<a href="http://www.jmlr.org/papers/volume16/liu15b/liu15b.pdf" target="_blank" rel="noopener noreferrer"><strong>PDF</strong></a>, <a href="http://cran.r-project.org/web/packages/camel/index.html" target="_blank" rel="noopener noreferrer"><strong>Software</strong></a>]
+    <br><strong><em>Journal of Machine Learning Research (JMLR)</em></strong>, 16(8):1579-1606, 2015 [<a href="https://www.jmlr.org/papers/volume16/liu15b/liu15b.pdf" target="_blank" rel="noopener noreferrer"><strong>PDF</strong></a>, <a href="https://cran.r-project.org/web/packages/camel/index.html" target="_blank" rel="noopener noreferrer"><strong>Software</strong></a>]
     <br><strong><em>Annual Conference on Neural Information Processing Systems (NeurIPS)</em></strong>, 2014 (short version)
     <br>[<font color="red"><strong>2016 INFORMS SAS Best Paper Award on Data Mining</strong></font>]
 
     <br></li><li><strong><font color="#2a2a2a">The "flare" Package for High-dimensional Sparse Linear Regression in R</font> </strong>
     <br>Xingguo Li<sup>*</sup>, <font color="black">Tuo Zhao</font><sup>*</sup>, Xiaoming Yuan and Han Liu
-    <br><strong><em>Journal of Machine Learning Research (JMLR)</em></strong>, 16(3):553-557, 2015 [<a href="http://cran.r-project.org/web/packages/flare/index.html" target="_blank" rel="noopener noreferrer"><strong>Software</strong></a>, <a href="http://cran.r-project.org/web/packages/flare/vignettes/vignette.pdf" target="_blank" rel="noopener noreferrer"><strong>Vignette</strong></a>, <a href="http://jmlr.org/papers/volume16/li15a/li15a.pdf" target="_blank" rel="noopener noreferrer"><strong>PDF</strong></a>]
+    <br><strong><em>Journal of Machine Learning Research (JMLR)</em></strong>, 16(3):553-557, 2015 [<a href="https://cran.r-project.org/web/packages/flare/index.html" target="_blank" rel="noopener noreferrer"><strong>Software</strong></a>, <a href="https://cran.r-project.org/web/packages/flare/vignettes/vignette.pdf" target="_blank" rel="noopener noreferrer"><strong>Vignette</strong></a>, <a href="https://jmlr.org/papers/volume16/li15a/li15a.pdf" target="_blank" rel="noopener noreferrer"><strong>PDF</strong></a>]
 
     <br></li><li><strong><font color="#2a2a2a">Accelerated Mini-batch Randomized Coordinate Descent Method</font> </strong>
     <br><font color="black">Tuo Zhao</font><sup>*</sup>, Mo Yu<sup>*</sup>, Yiming Wang, Raman Arora and Han Liu
-    <br><strong><em>Annual Conference on Neural Information Processing Systems (NeurIPS)</em></strong>, 2014 [<a href="http://papers.nips.cc/paper/5614-accelerated-mini-batch-randomized-block-coordinate-descent-method.pdf" target="_blank" rel="noopener noreferrer"><strong>PDF</strong></a>]
+    <br><strong><em>Annual Conference on Neural Information Processing Systems (NeurIPS)</em></strong>, 2014 [<a href="https://papers.nips.cc/paper/5614-accelerated-mini-batch-randomized-block-coordinate-descent-method.pdf" target="_blank" rel="noopener noreferrer"><strong>PDF</strong></a>]
 
     <br></li><li><strong><font color="#2a2a2a">Calibrated Precision Matrix Estimation for High Dimensional Elliptical Distributions</font> </strong>
     <br><font color="black">Tuo Zhao</font> and Han Liu
@@ -1173,23 +1126,23 @@ var IS_ARCHIVE = 1;
 
     <br></li><li><strong><font color="#2a2a2a">CODA: High Dimensional Copula Discriminant Analysis</font> </strong>
     <br>Fang Han, <font color="black">Tuo Zhao</font> and Han Liu
-    <br><strong><em>Journal of Machine Learning Research (JMLR)</em></strong>, 14(2):629-671, 2013 [<a href="http://jmlr.org/papers/volume14/han13a/han13a.pdf" target="_blank" rel="noopener noreferrer"><strong>PDF</strong></a>]
+    <br><strong><em>Journal of Machine Learning Research (JMLR)</em></strong>, 14(2):629-671, 2013 [<a href="https://jmlr.org/papers/volume14/han13a/han13a.pdf" target="_blank" rel="noopener noreferrer"><strong>PDF</strong></a>]
 
     <br></li><li><strong><font color="#2a2a2a">Automated Diagnoses of Attention Deficit Hyperactive Disorder using Magnetic Resonance Imaging</font> </strong>
     <br>Ani Eloyan, <font color="black">Tuo Zhao</font>, et al.
-    <br><strong><em>Frontiers in Systems Neuroscience</em></strong>, 6(61):1-9, 2012 [<a href="Publications/FMRI_FSN.pdf" target="_blank" rel="noopener noreferrer"><strong>PDF</strong></a>, <a href="http://fcon_1000.projects.nitrc.org/indi/adhd200/results.html" target="_blank" rel="noopener noreferrer"><strong><font color="red">Winner of INDI ADHD-200 Global Competition</font></strong></a>]
+    <br><strong><em>Frontiers in Systems Neuroscience</em></strong>, 6(61):1-9, 2012 [<a href="Publications/FMRI_FSN.pdf" target="_blank" rel="noopener noreferrer"><strong>PDF</strong></a>, <a href="https://fcon_1000.projects.nitrc.org/indi/adhd200/results.html" target="_blank" rel="noopener noreferrer"><strong><font color="red">Winner of INDI ADHD-200 Global Competition</font></strong></a>]
 
     <br></li><li><strong><font color="#2a2a2a">Patterns and rates of exonic de novo mutations in autism spectrum disorders</font> </strong>
     <br>Benjamin Neale, <font color="black">Tuo Zhao</font>, et al.
-    <br><strong><em>Nature</em></strong>, 485:242-245, 2012 [<a href="Publications/ASM_NATURE.pdf" target="_blank" rel="noopener noreferrer"><strong>PDF</strong></a>, <a href="http://www.nytimes.com/2012/04/05/health/research/scientists-link-rare-gene-mutations-to-heightened-risk-of-autism.html?pagewanted=all" target="_blank" rel="noopener noreferrer"><strong><font color="red">News from New York Times</font></strong></a>]
+    <br><strong><em>Nature</em></strong>, 485:242-245, 2012 [<a href="Publications/ASM_NATURE.pdf" target="_blank" rel="noopener noreferrer"><strong>PDF</strong></a>, <a href="https://www.nytimes.com/2012/04/05/health/research/scientists-link-rare-gene-mutations-to-heightened-risk-of-autism.html?pagewanted=all" target="_blank" rel="noopener noreferrer"><strong><font color="red">News from New York Times</font></strong></a>]
 
     <br></li><li><strong><font color="#2a2a2a">The "huge" Package for High-dimensional Undirected Graph Estimation in R</font> </strong>
     <br><font color="black">Tuo Zhao</font>, Han Liu, Kathryn Roeder, John Lafferty and Larry Wasserman
-    <br><strong><em>Journal of Machine Learning Research (JMLR)</em></strong>, 13(4):1059-1062, 2012 [<a href="http://www.jmlr.org/papers/volume13/zhao12a/zhao12a.pdf" target="_blank" rel="noopener noreferrer"><strong>PDF</strong></a>, <a href="http://cran.r-project.org/web/packages/huge/index.html" target="_blank" rel="noopener noreferrer"><strong>Software</strong></a>, <a href="http://cran.r-project.org/web/packages/huge/vignettes/vignette.pdf" target="_blank" rel="noopener noreferrer"><strong>Vignette</strong></a>]
+    <br><strong><em>Journal of Machine Learning Research (JMLR)</em></strong>, 13(4):1059-1062, 2012 [<a href="https://www.jmlr.org/papers/volume13/zhao12a/zhao12a.pdf" target="_blank" rel="noopener noreferrer"><strong>PDF</strong></a>, <a href="https://cran.r-project.org/web/packages/huge/index.html" target="_blank" rel="noopener noreferrer"><strong>Software</strong></a>, <a href="https://cran.r-project.org/web/packages/huge/vignettes/vignette.pdf" target="_blank" rel="noopener noreferrer"><strong>Vignette</strong></a>]
 
     <br></li><li><strong><font color="#2a2a2a">Sparse Additive Machine</font> </strong>
     <br><font color="black">Tuo Zhao</font> and Han Liu
-    <br><strong><em>International Conference on Artificial Intelligence and Statistics (AISTATS)</em></strong>, 2012 [<a href="http://jmlr.csail.mit.edu/proceedings/papers/v22/zhao12/zhao12.pdf" target="_blank" rel="noopener noreferrer"><strong>PDF</strong></a>, <a href="http://cran.r-project.org/web/packages/SAM/index.html" target="_blank" rel="noopener noreferrer"><strong>Software</strong></a>]
+    <br><strong><em>International Conference on Artificial Intelligence and Statistics (AISTATS)</em></strong>, 2012 [<a href="https://jmlr.csail.mit.edu/proceedings/papers/v22/zhao12/zhao12.pdf" target="_blank" rel="noopener noreferrer"><strong>PDF</strong></a>, <a href="https://cran.r-project.org/web/packages/SAM/index.html" target="_blank" rel="noopener noreferrer"><strong>Software</strong></a>]
 
 </div>
 </ul>
@@ -1319,7 +1272,7 @@ var IS_ARCHIVE = 1;
 
     </li><li><span class="member"><span class="member-name"><a href="https://li-xingguo.github.io/" target="_blank" rel="noopener noreferrer"><strong><font color="#2a2a2a">Xingguo Li</font></strong></a>&nbsp;--&nbsp;</span><span class="member-detail">Visiting Student, Georgia Tech (2017.3--2018.6)<br>Current Position: Quantitative Researcher, Radix Trading LLC</span></span>
 
-    </li><li><span class="member"><span class="member-name"><a href="http://drlinyang.net" target="_blank" rel="noopener noreferrer"><strong><font color="#2a2a2a">Lin Yang</font></strong></a>&nbsp;--&nbsp;</span><span class="member-detail">Visiting Student, Georgia Tech (2017.3--2017.6)<br>Current Position: Associate Professor of ECE, University of California Los Angeles</span></span>
+    </li><li><span class="member"><span class="member-name"><a href="https://drlinyang.net" target="_blank" rel="noopener noreferrer"><strong><font color="#2a2a2a">Lin Yang</font></strong></a>&nbsp;--&nbsp;</span><span class="member-detail">Visiting Student, Georgia Tech (2017.3--2017.6)<br>Current Position: Associate Professor of ECE, University of California Los Angeles</span></span>
 
     </li><li><span class="member"><span class="member-name"><a href="https://www.linkedin.com/in/yuheng-cai-788928222/" target="_blank" rel="noopener noreferrer"><strong><font color="#2a2a2a">Yuheng Cai</font></strong></a>&nbsp;--&nbsp;</span><span class="member-detail">Graduate Researcher, Georgia Tech (2024.7--2025.4)<br>Current Position: Software Development Engineer, Google</span></span>
 
@@ -1427,8 +1380,9 @@ var IS_ARCHIVE = 1;
       var s = document.createElement('script');
       s.async = true;
       s.src = "https://secure.statcounter.com/counter/counter.js";
-      var firstScript = document.getElementsByTagName('script')[0];
-      firstScript.parentNode.insertBefore(s, firstScript);
+      /* In <head> on purpose: next to a <body> script the counter image shows
+         up on the page and pushes the layout down. */
+      document.head.appendChild(s);
     })();
 </script>
 <noscript><div class="statcounter"><a title="shopify visitor
